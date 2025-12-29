@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Zênite</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Portal Zênite</h1>
+
+<section>
+<h2>Inscrição</h2>
+<input id="nome" placeholder="Nome completo">
+<input id="email" placeholder="Email">
+<input id="telefone" placeholder="Telefone">
+<input id="whatsapp" placeholder="WhatsApp">
+<label for="periodo">Período:</label>
+<select id="periodo">
+    <option value="Manhã">Manhã</option>
+    <option value="Tarde">Tarde</option>
+    <option value="Noite">Noite</option>
+</select>
+<select id="classe">
+<option>10ª Classe</option>
+<option>11ª Classe</option>
+<option>12ª Classe</option>
+</select>
+<input id="disciplinas" placeholder="Disciplinas (separadas por vírgula)">
+<input id="cidade" placeholder="Cidade">
+<input id="pai" placeholder="Nome do Pai">
+<input id="mae" placeholder="Nome da Mãe">
+<input type="date" id="dataNascimento">
+<button onclick="registrarAluno()">Submeter</button>
+</section>
+
+<section>
+<h2>Login Aluno</h2>
+<input id="loginCodigo" placeholder="Código 6 dígitos">
+<input id="loginSenha" type="password">
+<button onclick="loginAluno()">Entrar</button>
+</section>
+
+<section>
+<h2>Login Administrador</h2>
+<input id="adminEmail" placeholder="Email">
+<input id="adminSenha" type="password">
+<button onclick="loginAdmin()">ADM</button>
+</section>
+
+<!-- ÁREA DO ALUNO -->
+<section id="areaAluno" class="hidden">
+<h2>Portal do Aluno</h2>
+
+<div id="caixaDivida"></div>
+
+<label>Valor da Dívida (MT)</label>
+<input id="inputDividaAluno" type="number" readonly>
+
+<table>
+<tr><th>Status</th><th>Situação</th></tr>
+<tr><td>Matrícula</td><td id="stMatricula"></td></tr>
+<tr><td>Pagamento</td><td id="stPagamento"></td></tr>
+<tr><td>Aluno</td><td id="stAluno"></td></tr>
+</table>
+
+<button onclick="menuAluno('perfil')">Meu Perfil</button>
+<button onclick="menuAluno('notas')">Notas</button>
+<button onclick="menuAluno('extrato')">Extrato</button>
+<button onclick="menuAluno('historicoDivida')">Histórico de Dívidas</button>
+<button onclick="menuAluno('parcelas')">Parcelamento</button>
+<button onclick="menuAluno('mensagens')">Mensagens</button>
+<button onclick="logoutAluno()">Sair</button>
+
+<div id="conteudoAluno"></div>
+</section>
+
+<!-- ÁREA ADMIN -->
+<section id="areaAdmin" class="hidden">
+<h2>Painel do Administrador</h2>
+<button onclick="listarAlunos()">Ver Alunos</button>
+<button onclick="procurarAluno()">Procurar Aluno</button>
+<button onclick="logoutAdmin()">Sair</button>
+<div id="listaAlunos"></div>
+<div id="acoesAdmin"></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
